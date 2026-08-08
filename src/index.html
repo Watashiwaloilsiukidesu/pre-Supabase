@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NHL Mini Database</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <p class="eyebrow">Supabase · PostgreSQL</p>
+    <h1>NHL Mini Database</h1>
+    <p class="subtitle">Team, Player, Injury Record and Game — straight from the ER diagram.</p>
+  </div>
+</header>
+<div class="rink-line" aria-hidden="true"></div>
+
+<nav class="tabs" role="tablist" aria-label="Database tables">
+  <button class="tab-btn active" data-tab="team" role="tab" aria-selected="true">Team</button>
+  <button class="tab-btn" data-tab="player" role="tab" aria-selected="false">Player</button>
+  <button class="tab-btn" data-tab="injury" role="tab" aria-selected="false">Injury Record</button>
+  <button class="tab-btn" data-tab="game" role="tab" aria-selected="false">Game</button>
+</nav>
+
+<main>
+
+  <!-- TEAM -->
+  <section id="team" class="tab-panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Add team</h2>
+        <form id="team-form">
+          <label for="team-name">Team name <span class="req">(primary key)</span></label>
+          <input type="text" id="team-name" maxlength="100" required>
+
+          <label for="city-name">City</label>
+          <input type="text" id="city-name" maxlength="100" required>
+
+          <label for="coach">Coach</label>
+          <input type="text" id="coach" maxlength="100">
+
+          <button type="submit">Add team</button>
+        </form>
+        <p class="status" id="team-status" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h2>Set team captain</h2>
+        <p class="hint">A captain must already exist as a player on that team.</p>
+        <form id="captain-form">
+          <label for="captain-team-select">Team</label>
+          <select id="captain-team-select" required></select>
+
+          <label for="captain-player-select">Captain</label>
+          <select id="captain-player-select" required></select>
+
+          <button type="submit">Set captain</button>
+        </form>
+        <p class="status" id="captain-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <h2>All teams</h2>
+      <div class="table-scroll">
+        <table id="team-table">
+          <thead><tr><th>Team name</th><th>City</th><th>Coach</th><th>Captain</th></tr></thead>
+          <tbody><tr class="empty-row"><td colspan="4">No teams yet.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYER -->
+  <section id="player" class="tab-panel">
+    <div class="card">
+      <h2>Add player</h2>
+      <form id="player-form">
+        <label for="player-id">Player ID <span class="req">(primary key)</span></label>
+        <input type="text" id="player-id" maxlength="50" required>
+
+        <label for="player-name">Player name</label>
+        <input type="text" id="player-name" maxlength="100" required>
+
+        <label for="player-position">Position</label>
+        <input type="text" id="player-position" placeholder="e.g. Goalie, Left Wing" maxlength="50">
+
+        <label for="skill-level">Skill level</label>
+        <input type="text" id="skill-level" placeholder="e.g. A, Rookie, Veteran" maxlength="50">
+
+        <label for="player-team-select">Team</label>
+        <select id="player-team-select" required></select>
+
+        <button type="submit">Add player</button>
+      </form>
+      <p class="status" id="player-status" role="status"></p>
+    </div>
+
+    <div class="card table-card">
+      <h2>All players</h2>
+      <div class="table-scroll">
+        <table id="player-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Position</th><th>Skill</th><th>Team</th></tr></thead>
+          <tbody><tr class="empty-row"><td colspan="5">No players yet.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- INJURY RECORD -->
+  <section id="injury" class="tab-panel">
+    <div class="card">
+      <h2>Add injury record</h2>
+      <form id="injury-form">
+        <label for="injury-id">Injury ID <span class="req">(primary key)</span></label>
+        <input type="text" id="injury-id" maxlength="50" required>
+
+        <label for="injury-player-select">Player</label>
+        <select id="injury-player-select" required></select>
+
+        <label for="injury-description">Description</label>
+        <textarea id="injury-description" rows="3" maxlength="500"></textarea>
+
+        <button type="submit">Add injury record</button>
+      </form>
+      <p class="status" id="injury-status" role="status"></p>
+    </div>
+
+    <div class="card table-card">
+      <h2>All injury records</h2>
+      <div class="table-scroll">
+        <table id="injury-table">
+          <thead><tr><th>ID</th><th>Player</th><th>Description</th></tr></thead>
+          <tbody><tr class="empty-row"><td colspan="3">No injury records yet.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="tab-panel">
+    <div class="card">
+      <h2>Add game</h2>
+      <form id="game-form">
+        <label for="game-id">Game ID <span class="req">(primary key)</span></label>
+        <input type="text" id="game-id" maxlength="50" required>
+
+        <label for="host-team-select">Host team</label>
+        <select id="host-team-select" required></select>
+
+        <label for="guest-team-select">Guest team</label>
+        <select id="guest-team-select" required></select>
+
+        <label for="game-date">Date</label>
+        <input type="date" id="game-date">
+
+        <label for="game-score">Score</label>
+        <input type="text" id="game-score" placeholder="e.g. 4-2">
+
+        <button type="submit">Add game</button>
+      </form>
+      <p class="status" id="game-status" role="status"></p>
+    </div>
+
+    <div class="card table-card">
+      <h2>All games</h2>
+      <div class="table-scroll">
+        <table id="game-table">
+          <thead><tr><th>ID</th><th>Host</th><th>Guest</th><th>Date</th><th>Score</th></tr></thead>
+          <tbody><tr class="empty-row"><td colspan="5">No games yet.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Mini project · Persent by <code>Phuriphat Wongthirawath</code> · Develop with <code>Cluade Code</code></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
